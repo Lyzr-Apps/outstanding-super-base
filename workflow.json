@@ -1,0 +1,57 @@
+{
+  "version": "1.0",
+  "updated_at": "2025-12-10T00:00:00Z",
+  "workflow": {
+    "nodes": [
+      {
+        "id": "user_input",
+        "type": "input",
+        "label": "Player Action",
+        "nodeCategory": "input",
+        "description": "User requests hint or AI move during gameplay",
+        "position": { "x": 100, "y": 200 }
+      },
+      {
+        "id": "game_assistant",
+        "type": "agent",
+        "label": "Game Assistant Agent",
+        "nodeCategory": "agent",
+        "description": "Provides hints and makes AI opponent moves",
+        "position": { "x": 500, "y": 200 }
+      },
+      {
+        "id": "game_response",
+        "type": "end",
+        "label": "Game Response",
+        "nodeCategory": "end",
+        "description": "Agent response displayed to player",
+        "position": { "x": 900, "y": 200 }
+      }
+    ],
+    "edges": [
+      { "source": "user_input", "target": "game_assistant" },
+      { "source": "game_assistant", "target": "game_response" }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "6939ca0b918f0918e0026429",
+      "node_id": "game_assistant",
+      "name": "Game Assistant Agent",
+      "description": "Acts as AI opponent for games, provides strategic hints and tips, analyzes game state to suggest optimal moves, and offers encouraging feedback during gameplay",
+      "agent_role": "Game Assistant and Opponent",
+      "agent_goal": "Provide strategic gameplay assistance and act as a competitive yet fair opponent for arcade mini-games",
+      "provider_id": "OpenAI",
+      "model": "gpt-4o-mini",
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "features": ["MEMORY"],
+      "has_knowledge_base": false,
+      "rag_id": null,
+      "rag_name": null,
+      "position": { "x": 500, "y": 200 },
+      "created_at": "2025-12-10T00:00:00Z"
+    }
+  ],
+  "knowledge_bases": []
+}
